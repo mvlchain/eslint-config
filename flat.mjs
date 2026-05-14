@@ -1,21 +1,25 @@
-import tseslint from 'typescript-eslint';
-import eslintPluginImport from 'eslint-plugin-import';
 import eslintPluginPrettier from 'eslint-plugin-prettier';
 import eslintConfigPrettier from 'eslint-config-prettier';
 
-/** @type {import('eslint').Linter.Config[]} */
+/**
+ * Base flat config for MVL projects.
+ * Designed to be used WITH eslint-config-next (or equivalent) which provides:
+ *   - @typescript-eslint plugin (scoped to TS files)
+ *   - eslint-plugin-import (scoped to JS/TS files)
+ *   - eslint-plugin-react, react-hooks
+ *
+ * This config adds: prettier + custom rule overrides.
+ *
+ * @type {import('eslint').Linter.Config[]}
+ */
 export default [
-  // 1. typescript-eslint recommended
-  ...tseslint.configs.recommended,
-
-  // 2. prettier (disables formatting rules)
+  // prettier (disables formatting rules)
   eslintConfigPrettier,
 
-  // 3. Custom rules (from index.js)
+  // General rules (prettier, eslint overrides, import)
   {
     plugins: {
       prettier: eslintPluginPrettier,
-      import: eslintPluginImport,
     },
     settings: {
       'import/resolver': { typescript: true },
@@ -47,14 +51,6 @@ export default [
       'valid-typeof': 'off',
       'no-case-declarations': 'off',
       'no-unused-vars': 'off',
-      // typescript-eslint
-      '@typescript-eslint/no-unused-vars': ['warn', { args: 'none', argsIgnorePattern: '_|req|res|next' }],
-      '@typescript-eslint/ban-ts-comment': 'off',
-      '@typescript-eslint/no-empty-function': 'off',
-      '@typescript-eslint/no-var-requires': 'off',
-      '@typescript-eslint/no-inferrable-types': 'off',
-      '@typescript-eslint/no-unnecessary-type-constraint': 'off',
-      '@typescript-eslint/triple-slash-reference': 'off',
       // import
       'import/order': [
         'warn',
@@ -74,6 +70,21 @@ export default [
       'import/no-named-as-default': 'off',
       'import/no-named-as-default-member': 'off',
       'import/named': 'off',
+    },
+  },
+
+  // TypeScript-specific rules (must be scoped to TS files
+  // because @typescript-eslint plugin is only registered for TS files)
+  {
+    files: ['**/*.ts', '**/*.tsx'],
+    rules: {
+      '@typescript-eslint/no-unused-vars': ['warn', { args: 'none', argsIgnorePattern: '_|req|res|next' }],
+      '@typescript-eslint/ban-ts-comment': 'off',
+      '@typescript-eslint/no-empty-function': 'off',
+      '@typescript-eslint/no-var-requires': 'off',
+      '@typescript-eslint/no-inferrable-types': 'off',
+      '@typescript-eslint/no-unnecessary-type-constraint': 'off',
+      '@typescript-eslint/triple-slash-reference': 'off',
     },
   },
 ];

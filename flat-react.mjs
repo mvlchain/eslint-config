@@ -1,24 +1,19 @@
-import reactPlugin from 'eslint-plugin-react';
-import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import baseConfig from './flat.mjs';
 
-/** @type {import('eslint').Linter.Config[]} */
+/**
+ * React flat config for MVL projects.
+ * Assumes eslint-config-next (or equivalent) provides:
+ *   - eslint-plugin-react + recommended/jsx-runtime configs
+ *   - eslint-plugin-react-hooks
+ *
+ * This config adds: base config + custom React rule overrides.
+ *
+ * @type {import('eslint').Linter.Config[]}
+ */
 export default [
   ...baseConfig,
 
-  // react recommended (flat config)
-  reactPlugin.configs.flat.recommended,
-  reactPlugin.configs.flat['jsx-runtime'],
-
-  // react-hooks
-  {
-    plugins: {
-      'react-hooks': reactHooksPlugin,
-    },
-    rules: reactHooksPlugin.configs.recommended.rules,
-  },
-
-  // Custom overrides
+  // Custom React rule overrides
   {
     settings: { react: { version: 'detect' } },
     rules: {
